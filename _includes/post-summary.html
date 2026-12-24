@@ -22,8 +22,6 @@
     {%- assign content = content | split: '<div class="content-en">' | last -%}
   {%- endif -%}
 
-  {%- assign content = content | replace: '</div>', '' -%}
-
   {%- if content contains '<td class="rouge-gutter gl"><pre class="lineno">' -%}
     {%- assign content = content
       | replace: '<td class="rouge-gutter gl"><pre class="lineno">',
@@ -33,7 +31,6 @@
   {%- endif -%}
 
   {%- assign content = content
-    | markdownify
     | strip_html
     | newline_to_br
     | replace: '<br />', ' '
